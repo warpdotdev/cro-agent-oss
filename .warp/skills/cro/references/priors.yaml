@@ -1,0 +1,52 @@
+# CRO Priors
+# Baseline assumptions for RICE scoring. Updated as experiments complete.
+# These are industry-standard starting points — will be calibrated with our own data.
+
+change_type_priors:
+  copy:
+    avg_success_rate: 0.35      # % of copy tests that produce a statistically significant positive result
+    avg_lift_when_positive: 0.05 # average relative lift when a copy test wins
+    typical_effort: 1
+  cta:
+    avg_success_rate: 0.30
+    avg_lift_when_positive: 0.08
+    typical_effort: 1
+  layout:
+    avg_success_rate: 0.25
+    avg_lift_when_positive: 0.10
+    typical_effort: 2
+  social_proof:
+    avg_success_rate: 0.30
+    avg_lift_when_positive: 0.06
+    typical_effort: 2
+  visual:
+    avg_success_rate: 0.20
+    avg_lift_when_positive: 0.07
+    typical_effort: 3
+  messaging:
+    avg_success_rate: 0.35
+    avg_lift_when_positive: 0.15
+    typical_effort: 2
+
+# Statistical defaults
+stats:
+  significance_threshold: 0.95  # confidence level required for ship/no-ship
+  minimum_detectable_effect: 0.05  # 5% relative lift minimum
+  power: 0.80  # statistical power for sample size calculation
+  # Methodology selection: 7-day rule
+  # Calculate frequentist duration first. If estimated_days > 7, use Bayesian instead.
+  method_threshold_days: 7  # if frequentist would take longer than this, switch to Bayesian
+  bayesian_max_days: 7  # timebox for Bayesian experiments (early stopping still applies)
+  bayesian_ship_threshold: 0.90  # P(variant > control) to ship
+  bayesian_kill_threshold: 0.20  # P(variant > control) to kill
+  bayesian_min_uplift: 0.05  # minimum expected uplift guardrail
+  bayesian_day_limit_ship_threshold: 0.60  # relaxed threshold at day limit
+  bayesian_min_sample_per_variant: 200  # no ship/kill decision until each variant has >= 200 visitors
+
+# Traffic thresholds
+traffic:
+  min_daily_traffic_for_research: 50  # pages below this avg daily pageview threshold are skipped for research and hypothesis generation
+
+# Experiment history will be managed by a dedicated learning loop skill.
+# For now, experiment results are captured in the Knowledge Base and Analysis Log.
+experiment_history: []
