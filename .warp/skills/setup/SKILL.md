@@ -25,11 +25,19 @@ Work from the repository root (the directory containing `AGENTS.md` and `.env.ex
 
 ## Phase 0 — Preflight
 
-1. Confirm you are at the repo root and it is clean enough to edit:
+1. If the repo is not cloned locally yet, clone it first and work from the clone:
+   ```bash
+   git clone https://github.com/warpdotdev/cro-agent-oss.git
+   cd cro-agent-oss
+   ```
+   Ask the user where to put it if the destination is unclear, and never clone over an
+   existing directory. If the user forked the repo (recommended, so they can commit
+   their configured version), clone their fork instead.
+2. Confirm you are at the repo root and it is clean enough to edit:
    `git status --short` (warn only about uncommitted changes to files a search-and-replace
    will touch — untracked or unrelated files are fine).
-2. Check `python3 --version` (3.10+ required by the stats scripts).
-3. Read `README.md` ("How to deploy" section) and skim
+3. Check `python3 --version` (3.10+ required by the stats scripts).
+4. Read `README.md` ("How to deploy" section) and skim
    `.warp/skills/cro/references/config.md` so you know where values land.
 
 ## Phase 1 — Collect values from the user
