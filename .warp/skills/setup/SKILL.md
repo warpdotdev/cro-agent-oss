@@ -31,8 +31,10 @@ Work from the repository root (the directory containing `AGENTS.md` and `.env.ex
    cd cro-agent-oss
    ```
    Ask the user where to put it if the destination is unclear, and never clone over an
-   existing directory. If the user forked the repo (recommended, so they can commit
-   their configured version), clone their fork instead.
+   existing directory. If the user has a fork or private copy of the repo (recommended,
+   so they can commit and push their configured version — a private copy avoids exposing
+   internal identifiers, since forks of public repos are always public), clone that
+   instead.
 2. Confirm you are at the repo root and it is clean enough to edit:
    `git status --short` (warn only about uncommitted changes to files a search-and-replace
    will touch — untracked or unrelated files are fine).
