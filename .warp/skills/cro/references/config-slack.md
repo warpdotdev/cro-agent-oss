@@ -1,6 +1,6 @@
 # Slack Configuration
 
-Only skills that run in the `cro-notifier` environment (with `EXPERIMENT_BUD_SLACK_BOT_TOKEN`) should read this file. Silent skills (page_registry_sync, research, owner_sync) must NOT reference this file.
+Only skills that run in the `experiment-bud` environment (with `EXPERIMENT_BUD_SLACK_BOT_TOKEN`) should read this file. Silent skills (page_registry_sync, research, owner_sync) must NOT reference this file.
 
 ## Token — READ THIS FIRST
 

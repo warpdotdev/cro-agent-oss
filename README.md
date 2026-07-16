@@ -10,7 +10,7 @@ prioritization and merges.
 > all infrastructure identifiers, credentials, and team-specific data have been replaced
 > with placeholders (e.g. `your-gcp-project`, `NOTION_*_ID`, `SLACK_*`, `your-org/your-marketing-site`).
 > It will not run as-is — you must supply your own integrations and values. See
-> [Configuration](#configuration).
+> [How to deploy](#how-to-deploy).
 
 ## How it works
 
