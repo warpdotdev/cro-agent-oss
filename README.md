@@ -40,20 +40,26 @@ and guardrails.
 - **Sanity + a Next.js marketing site** — where experiment variants are actually built and served (a separate repository).
 - **Warp / Oz** — runs the skills on schedules and webhooks.
 
-## Requirements
+## How to deploy
+
+**Prerequisites**
 
 - [Warp](https://warp.dev) with agent skills enabled
 - Python 3.10+
 - Accounts and credentials for the integrations listed above
 
-## Configuration
+**Fastest path:** clone this repo, open it in Warp, and ask the agent to run the
+[setup skill](.warp/skills/setup/SKILL.md). It interactively collects your values,
+replaces every placeholder, writes `.env`, and verifies each integration.
 
-### 1. Secrets and environment variables
+Alternatively, follow the manual steps below.
+
+**1. Secrets and environment variables**
 
 Copy `.env.example` to `.env` (or configure the values as Oz team secrets) and fill in
 real values. See that file for the full list.
 
-### 2. Placeholders to replace
+**2. Replace placeholders**
 
 This repo ships with placeholder identifiers instead of real ones. Search-and-replace the
 following with your own values before running:
@@ -73,7 +79,7 @@ following with your own values before running:
 - `SCHEDULE_ID_*`, `CRO_SILENT_ENV_ID`, `CRO_MAIN_ENV_ID` — your Oz schedule and environment ids
 - `.warp/skills/cro/references/owners.py` — replace the placeholder Owner → Slack/GitHub mappings with your team's
 
-### 3. Notion schema
+**3. Notion schema**
 
 The skills expect specific Notion databases and fields. See
 [`.warp/skills/cro/references/config.md`](.warp/skills/cro/references/config.md) and the
@@ -84,6 +90,7 @@ per-skill `SKILL.md` files for the required schema.
 ```
 AGENTS.md                     # top-level agent instructions
 .env.example                  # required environment variables
+.warp/skills/setup/SKILL.md   # interactive setup skill (run with Warp)
 .warp/skills/cro/
 ├── README.md                 # detailed system design
 ├── <skill>/SKILL.md          # one directory per skill
