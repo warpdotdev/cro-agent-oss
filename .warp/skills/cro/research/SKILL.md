@@ -157,7 +157,7 @@ ACCESS_TOKEN=$(curl -s -X POST "https://oauth2.googleapis.com/token" \
   -d "refresh_token=$GOOGLE_ADS_REFRESH_TOKEN" \
   -d "grant_type=refresh_token" | python3 -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
 
-curl -s -X POST "https://googleads.googleapis.com/v20/customers/$GOOGLE_ADS_CUSTOMER_ID:generateKeywordIdeas" \
+curl -s -X POST "https://googleads.googleapis.com/v26/customers/$GOOGLE_ADS_CUSTOMER_ID:generateKeywordIdeas" \
   -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "developer-token: $GOOGLE_ADS_DEVELOPER_TOKEN" \
   -H "Content-Type: application/json" \
